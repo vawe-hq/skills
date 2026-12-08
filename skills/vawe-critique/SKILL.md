@@ -41,15 +41,7 @@ a KEEP/CHANGE line is a rejection (`vawe-reference`).
 
 ## The look verbs
 
-`vawe see <mp4 | page | ref-id> [--vs <ref>]` reads a film completely: shots, motion, light, type, sound, every image
-with its numbers; `--vs` adds deltas and advice that names the page literal. Its parts: `vawe refs frames` (reference
-stills), `vawe frame --world all` (your page), `vawe frame --cuts` and `--moment s` (motion through every cut or one
-moment, a reference or your draft; `--onion` and `--velocity` for one move), `vawe see <ref.mp4> --spec` (a reference
-measured into SPEC.md), `vawe frame --at s,s,s` (a labelled sheet of seconds; `--vs <mp4>` puts the reference beside
-your frames), `vawe frame --board` (one HTML board: frame cards, moves, eases, handoffs, sound, rhythm), `vawe frame
---at s` (one full-size PNG of a page or mp4 at a second). A site route, url or static html page: `vawe new --from-url <route> --w 1440,390 [--full]`, never a puppeteer script;
-the site's links: `vawe-dev check links`. A field of many small moving parts (rain, dust, sparks): `vawe see` prints one
-"Particle field" line with count, direction and speed.
+`bin/vawe see|frame|refs <verb> --help` lists each look. A site route, url or html page: `vawe new --from-url`, never a puppeteer script; the site's links: `vawe-dev check links`.
 
 ## The judge
 
@@ -58,7 +50,7 @@ expensive), 1 to 10. A score under 8 needs a fix. Two
 runs, A and B, before a beat closes; one judge is an opinion: `bin/vawe-dev judge <page> --struct --runs A,B`. A
 PASS is never self-recorded.
 
-Name the idea in each beat and each cut: read the brief's `## Ideas` table (`guides/IDEATE.md`) and look at the frames. Does the frame show the chosen idea (the shared element, the object), or only the plan text? An idea planned in the ledger and absent in the frames is a finding, with the second and the fix. Also name an Ideas row whose four ideas are one idea reworded.
+Name the idea in each beat and each cut: read the brief's `## Ideas` table and look at the frames. Does the frame show the chosen idea (the shared element, the object), or only the plan text? An idea planned in the ledger and absent in the frames is a finding, with the second and the fix. Also name an Ideas row whose four ideas are one idea reworded.
 
 Name every default you recognise; each is a rejection: a particle burst, a bouncy spring, a glow, a
 logo slam, a gradient on chrome, a centred title on a gradient, everything fading in, corner labels,
@@ -83,8 +75,7 @@ End with exactly one of:
 - `REJECT: <n> findings, the top five first.`
 - `PASS: I looked for a reason to reject it and found none. <one sentence on what is best>`
 
-A finding with no file and line is a complaint, not a critique. The critic proposes; the author
-decides.
+The critic proposes; the author decides.
 
 ## After the critique (the author)
 
@@ -94,9 +85,22 @@ decides.
   critic scores higher. Hand back with the last critique attached.
 - Findings are fixed, not moved: the next critic gets the previous report and checks.
 
+## The anatomy
+
+A great video has eight parts: one message, a hook, a turn, one big moment, rhythm, the real thing shown, one world, and motion craft. The critic answers these from the frames, each with a second and a fix, and a missing part is a finding:
+
+1. What question does the first frame raise, and does the last act answer it?
+2. Which beat is the turn: where does the film contradict what the setup made the viewer expect?
+3. Does the peak (the spectacle second) carry the message on screen?
+4. Does the ending hold, with one thing alive, long enough to read?
+
+5. Does the film do what the person said they wanted? Read the brief's "In your words" (their moment, what people get wrong, the feeling) and name each line the frames do not show.
+
+The brief's "Pitch card" holds the author's answers. The critic judges the frames, not the card. A "In your words" section that still holds a bracket was never filled: say so and skip question 5.
+
 ## The critic prompt, and the panel
 
-Hand a fresh agent this and nothing else about the authoring: "You are the critic. You have not seen how this film was made. Film: <page>, rendered at <mp4>. Reference: <ref or none>. Brief: <brief.md>. Default verdict is REJECT; do not fill in what the film meant. Look at the four views in order, one line per finding; frame-locked against the reference at five shared timestamps if there is one; score the film axes of guides/judge.md; name every default you recognise; end with the REJECT or PASS line." Ask the author five things first, each with a default: the mp4 (the last draft), the brief (`brief.md`), the reference (none), the previous critique (none; the critic checks findings were fixed, not moved), the judges (two, A and B).
+Hand a fresh agent this and nothing else about the authoring: "You are the critic. You have not seen how this film was made. Film: <page>, rendered at <mp4>. Reference: <ref or none>. Brief: <brief.md>. Default verdict is REJECT; do not fill in what the film meant. Look at the four views in order, one line per finding; frame-locked against the reference at five shared timestamps if there is one; score the film axes of guides/judge.md; answer the five questions of The anatomy; name every default you recognise; end with the REJECT or PASS line." Ask the author five things first, each with a default: the mp4 (the last draft), the brief (`brief.md`), the reference (none), the previous critique (none; the critic checks findings were fixed, not moved), the judges (two, A and B).
 
 A fresh critic matters because the thread that wrote the page has anchored on its own easing, crop and headline. Its value is independent evidence: judge by what artifact it sees that the author did not (a render, a strip, a reference), not by a fresh pair of eyes. For a panel, hand each critic one artifact and demand a fixed verdict shape:
 
@@ -108,6 +112,6 @@ A fresh critic matters because the thread that wrote the page has anchored on it
 | fidelity (recreations) | `bin/vawe frame --vs` frames | `{beat, score 0-10, gaps}` (gaps, not agreement) |
 | seam | the seam frames and the loop seam | `{seam, flash, evidence, fix}` |
 
-Launch the panel in one message so the critics run at once. Critics report, the main thread fixes. A critic is evidence, not a ruling: if you look and the flaw is not there, it is wrong. A panel suits a full authoring pass, a recreation and any render you ship; a colour swap is not worth it. The fan-out cost and the brief lines for any subagent: `guides/SUBAGENTS.md`. Judge dimensions: `guides/judge.md`.
+Launch the panel in one message so the critics run at once. Critics report, the main thread fixes. A critic is evidence, not a ruling: if you look and the flaw is not there, it is wrong. A panel suits a full authoring pass, a recreation and any render you ship; a colour swap is not worth it. Judge dimensions: `guides/judge.md`.
 
 <!-- doc-refs-allow: films/x/page.html · an example path in a sample judge line -->
