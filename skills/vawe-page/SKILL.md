@@ -17,6 +17,14 @@ this skill holds the code a first draft gets wrong. Taste pitfalls: `taste/build
 
 Before DESIGN.md, decide how each look is rendered: fill `## Technique` in the brief from `taste/craft/technique.md` (what the look needs, 2 or more candidates, the pick, one `need: reason` per need). `bin/vawe` refuses the page until it is filled or waived, and the judge checks the film against the pick.
 
+## A remix of a reference video
+
+"Remix this video" means the same film with other content. Follow `prompts/reference-rebuild.md`.
+- KEEP the whole look and motion: ground, light, colours, gradients, glow, blur, grain, type style and sizes, timing, transitions.
+- CHANGE the content only: words, logo, pictures, product screens. Use your own colours only when the person asks.
+- Before you show a storyboard, run `bin/vawe frame <page> --board`. It exits 1 while a shot does not match the light and colours of the reference.
+- It does not measure glow, blur or type. Look at each effect with `bin/vawe frame <page> --vs <ref.mp4> --at s,s,s` and fix the worst pair first.
+
 ## Design system and kit (stage 3)
 
 Write `films/<name>/DESIGN.md` and `films/<name>/kit/`: ground layers, and each moving part (word, mark, bar, card, icon,
@@ -129,6 +137,14 @@ A person's clip is `<video src="footage/<slug>.mp4" data-at="2" data-trim="5.2" 
 - Its sound joins the mix unless `muted`; `data-role="vo"` ducks music. Names copy `<audio>`.
 - The footage verbs (`footage add` writes the proxies in `films/<film>/footage/`, `footage log` writes `footage.md`: length, shots, loudness, contact sheet, transcript with word times). Read it before the cut list. `bin/vawe new <name> --footage <folder>` runs both and starts the page.
 - Mistakes: playing the video live (`play()`, `autoplay`, a timer); seeking `currentTime` yourself; hiding a clip by removing it from the DOM (hide its world or set opacity).
+
+## Captions
+
+`bin/vawe footage captions <film>` writes `captions.json`, `.srt` and `.vtt` in the film folder: word-timed, two lines at most, in film seconds.
+- Source: the transcripts of the unmuted `<video>` clips on the page (`footage log` makes them), mapped through `data-at`, `data-trim`, `data-trim-end` and `data-rate`. Or `--from talk.srt|.vtt`, times in film seconds (with `--clip <slug>`, in that clip's source seconds). WebVTT inline `<00:01.500>` stamps give word times; without them a cue's time is shared by word length.
+- Run it again after you change a trim, and with `--aspect 9:16` for a portrait render (`--max-chars` overrides 42, 32 square, 22 portrait).
+- Draw them: `import { mountCaptions } from '../../core/text/captions.js'; mountCaptions({ style: 'box' });` in a module script (`'pop'` is the other style; example `films/examples/captions/page.html`). The type is the page's font. Colours: `--caption-ink`, `--caption-ground`, `--caption-accent`, `--caption-on-accent`, `--caption-dim`.
+- A transcript is a guess: read `captions.srt`, fix a wrong word in `footage/<slug>.words.json` and run it again.
 
 ## Waivers
 
