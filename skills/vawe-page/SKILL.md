@@ -157,7 +157,7 @@ do not count, and nor does one reason copied to 3 or more waivers. The draft lis
 
 ## Page-code mistakes a first draft makes
 
-`bin/vawe check anim-traps <page>` names, with the fix: a live clock (`Date.now()`, `requestAnimationFrame`), unseeded `Math.random()` (use `rng(seed)`), `var()` in the `animation` shorthand, a missing end keyframe, `* 0.11px` on `--vw`/`--vh`, a module-level `await` the renderer does not wait for, an absolute path in a film, and an auto length that cannot be measured. It cannot see these:
+`bin/vawe check anim-traps <page>` names, with the fix: a live clock (`Date.now()`, `requestAnimationFrame`), unseeded `Math.random()` (use `rng(seed)`), a missing end keyframe, `* 0.11px` on `--vw`/`--vh`, a module-level `await` the renderer does not wait for, an absolute path in a film, and an auto length that cannot be measured. It cannot see these:
 
 1. State carried between frames (`x += dx`). Frame 400 must not need frame 399.
 2. A network font. Bundle the face in `films/<name>/assets/` and `@font-face` it; the renderer waits for `document.fonts.ready`, not for the network.
@@ -175,6 +175,7 @@ do not count, and nor does one reason copied to 3 or more waivers. The draft lis
 | moves to copy, with clips | `prompts/moves/README.md` (`prompts/moves/RECIPES.md` chains them) |
 | a new video component (clip) | `prompts/moves/README.md` Clip bar, the stage helpers in `prompts/moves/demo/assets/stage.js`, the UI presets in `core/motion/ui.js` (README Product UI presets) |
 | lens: depth of field, bloom, LED grid | `prompts/moves/lens.md` |
+| a gradient ground, or a ground that moves with the sound | `skills/vawe-gradients/SKILL.md` |
 | sound effects and where to get them | `taste/craft/sound.md`, `resources/README.md` |
 | skill combos for DESIGN.md | `prompts/skill-combos.md` |
 | springs, eases, motion principles | `core/motion/README.md`, `taste/craft/motion-craft.md` |
