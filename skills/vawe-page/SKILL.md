@@ -64,7 +64,7 @@ Tie each effect to its action with `data-on="start:<selector>"`, `land:` (the fi
 
 ## Sound is felt, not noticed
 
-The user's own sounds first, then the kit in `sounds/` by name (`data-sfx`, find one with `bin/vawe sound --index "<words>"`), otherwise no cue. Use very few, only where an action on screen needs one; do not reuse a sound across the films that vawe ships. A synth voice only when you choose it, never a bed (`taste/craft/sound.md`). `data-gain` is absolute dB and replaces the voice default (`DEFAULT_GAIN_DB` in `core/audio/kit.mjs`; a `src` file defaults to 0 dB): write it only to move one cue on purpose. Cue the first and the last key word, not every word. Name each beat once in CSS (`--beat-2: 1.85s`) and read it from every delay in that beat, so one edit moves the beat. What you write is what you hear: no normalising, and `<meta name="loudness" content="-14">` opts in to a delivery target. The mix warns when one cue peaks more than 6 dB above the median, and `bin/vawe check review <page> --final` warns outside -30 to -12 LUFS.
+The user's own sounds first, then the kit in `sounds/` by name (`data-sfx`, find one with `bin/vawe sound --index "<words>"`), otherwise a free source from `harness/sfx.md`. Every film has at least one sound: `bin/vawe ship` refuses a silent one. Use very few, only where an action on screen needs one; do not reuse a sound across the films that vawe ships. A synth voice only when you choose it, never a bed (`taste/craft/sound.md`). `data-gain` is absolute dB and replaces the voice default (`DEFAULT_GAIN_DB` in `core/audio/kit.mjs`; a `src` file defaults to 0 dB): write it only to move one cue on purpose. Cue the first and the last key word, not every word. Name each beat once in CSS (`--beat-2: 1.85s`) and read it from every delay in that beat, so one edit moves the beat. What you write is what you hear: no normalising, and `<meta name="loudness" content="-14">` opts in to a delivery target. The mix warns when one cue peaks more than 6 dB above the median, and `bin/vawe check review <page> --final` warns outside -30 to -12 LUFS.
 
 ## Moves to copy
 
@@ -129,6 +129,17 @@ asks for overshoot. Full reference: `core/motion/README.md`.
 - `--vw`/`--vh` (px lengths), `<html data-aspect>` and `window.vawe` are set before your scripts run.
 - Text checks skip `aria-hidden="true"` and `data-chrome` text only when it is texture by measure: cap height under 2% of the frame, the same words 3 or more times, or `data-texture="why"` (12 characters or more). Any other hidden text is checked as copy. A `data-chrome` texture keeps the 2.5% cap floor and no read hold (`taste/rules/readable-text-size.md`).
 
+## Made pictures and clips
+
+Draw in code first: type, shapes, UI and data. For a real place or thing, search free media (`vawe check assets`). Use `vawe gen` only for a picture or a clip that neither can give, and only when the person has a key.
+
+- `vawe gen image "<prompt>" --film <name>` shows the request. Add `--yes` only after the person agrees to the cost.
+- Keep one look line (light, colour, lens) and put it in each prompt of the film.
+- Check each picture at full size before you use it.
+- `--from` sends your file to the service. Use only pictures you own or may use. Show no real person without their OK.
+- A clip also gets a proxy: use the `<video src="footage/...">` line that the command prints.
+- The credit is in `CREDITS.md` next to the files. Show it with the film.
+
 ## Video clips
 
 A person's clip is `<video src="footage/<slug>.mp4" data-at="2" data-trim="5.2" data-trim-end="8.4" data-rate="1" data-gain="-6" data-fade-in="0.2" data-fade-out="0.3" muted data-role="vo"></video>` inside its `data-world` beat.
@@ -175,7 +186,7 @@ do not count, and nor does one reason copied to 3 or more waivers. The draft lis
 | a new video component (clip) | `prompts/moves/README.md` Clip bar, the stage helpers in `prompts/moves/demo/assets/stage.js`, the UI presets in `core/motion/ui.js` (README Product UI presets) |
 | lens: depth of field, bloom, LED grid | `prompts/moves/lens.md` |
 | a gradient ground, or a ground that moves with the sound | `skills/vawe-gradients/SKILL.md` |
-| sound effects and where to get them | `taste/craft/sound.md`, `resources/README.md` |
+| sound effects and where to get them, with links | `sounds/README.md` (the kit), `harness/sfx.md` (free sources) |
 | skill combos for DESIGN.md | `prompts/skill-combos.md` |
 | springs, eases, motion principles | `core/motion/README.md`, `taste/craft/motion-craft.md` |
 | edit a person's clips | `guides/ROUTING.md` (edit), Video clips above |
